@@ -25,7 +25,7 @@ function value (rule, stack, ctx) {
     case 'time': return wobble('time', rule.source === 'daytime' ? ctx.sunAngle || 0 : ctx.randomAngle || 0, 0.9)
     case 'compass': {
       const target = rule.target === 'lodestone' ? c.lodestone_tracker : rule.target === 'spawn' ? ctx.spawn : ctx.death
-      if (!target || !ctx.position || (target.dimension && target.dimension !== ctx.dimension)) return wobble('untargeted', ctx.randomAngle || 0, 0.8)
+      if (target?.x == null || !ctx.position || (target.dimension && target.dimension !== ctx.dimension)) return wobble('untargeted', ctx.randomAngle || 0, 0.8)
       const dx = target.x + 0.5 - ctx.position.x
       const dz = target.z + 0.5 - ctx.position.z
       const dy = (target.y ?? 0) + 0.5 - (ctx.position.y ?? 0)

@@ -114,6 +114,17 @@ test('the wire slot component patch selects the official model', async () => {
   assert.ok(mesh[0].maps[0][0].endsWith('items/light_06.png'))
 })
 
+test('a lodestone compass without a target spins like an untargeted one', () => {
+  const registry = require('minecraft-data')('26.4')
+  const pick = (data, randomAngle) => {
+    const stack = describeStack(registry, { itemCount: 1, itemId: registry.itemsByName.compass.id, components: [{ type: 'lodestone_tracker', data }] })
+    return resolveItem(assets.definitions, stack, { dimension: 'minecraft:overworld', position: { x: 0, y: 64, z: 0 }, randomAngle })[0].rule.model
+  }
+  const elsewhere = { globalPosition: { dimensionName: 'minecraft:the_nether', location: { x: 5, y: 64, z: 5 } }, tracked: true }
+  for (const angle of [0, 0.25, 0.5, 0.75]) assert.equal(pick({ tracked: true }, angle), pick(elsewhere, angle))
+  assert.equal(new Set([0, 0.25, 0.5, 0.75].map(angle => pick({ tracked: true }, angle))).size, 4)
+})
+
 test('wire pot decorations preserve the named item stacks and their pattern patches', async () => {
   const registry = require('minecraft-data')('26.4')
   const patterns = registry.loginPacket.dimensionCodec['minecraft:decorated_pot_pattern'].entries
